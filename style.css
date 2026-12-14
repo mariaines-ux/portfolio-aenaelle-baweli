@@ -1,0 +1,154 @@
+/* ==========================================================
+   PALETTES
+   - Sombre : palette bordeaux / rose utilisée dans la version précédente.
+   - Clair  : palette PROVISOIRE. Remplace ces valeurs par les couleurs
+              exactes de la page de référence (une seule zone à modifier).
+   ========================================================== */
+:root,
+:root[data-theme="light"]{
+  --bg:#f7f3f4;
+  --surface:#ffffff;
+  --ink:#221c20;
+  --muted:#6e6268;
+  --accent:#6b1d3a;
+  --accent-ink:#ffffff;
+  --line:#e6dde0;
+  --soft:#efe4e8;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#171215;
+  --surface:#211a1e;
+  --ink:#f3ecee;
+  --muted:#b2a4aa;
+  --accent:#d98aa6;
+  --accent-ink:#2a0f1a;
+  --line:#382d33;
+  --soft:#2b2127;
+  color-scheme:dark;
+}
+
+/* ===== Base ===== */
+html{scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 "Hanken Grotesk",system-ui,sans-serif;transition:background-color .25s,color .25s}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.1;margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem}
+
+/* ===== En-tête ===== */
+header.top{display:flex;flex-wrap:wrap;gap:.8rem 1.4rem;justify-content:space-between;align-items:center;padding:1.2rem 0;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:.7rem;text-decoration:none;font-weight:600}
+.logo span{display:grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:.8rem}
+nav{margin-left:auto}
+nav a{margin-left:1.2rem;text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--accent)}
+.tools{display:flex;align-items:center;gap:.6rem}
+.chip,.seg button{font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;color:var(--ink);background:var(--surface);border:1px solid var(--line)}
+.chip{padding:.45rem .9rem;border-radius:999px}
+.chip:hover{border-color:var(--accent)}
+.seg{display:flex;border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.seg button{border:0;padding:.45rem .8rem;background:transparent;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+
+/* ===== Accueil ===== */
+.hero{padding:4rem 0 3rem;display:grid;gap:2.5rem;grid-template-columns:1.6fr 1fr;align-items:end}
+.hero h1{font-size:clamp(2.8rem,7vw,5rem);font-weight:600}
+.hero h1 em{color:var(--accent)}
+.hero p{max-width:38rem;color:var(--muted);font-size:1.08rem}
+.btn{display:inline-block;padding:.8rem 1.4rem;border-radius:999px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font:inherit;font-weight:600;border:0;cursor:pointer}
+.dispo{background:var(--soft);border-radius:1rem;padding:1.5rem}
+.dispo b{display:block;font:600 2.2rem "Cormorant Garamond",Georgia,serif;color:var(--accent);margin:.2rem 0 .5rem}
+.dispo small{color:var(--muted);display:block;margin-top:.6rem}
+
+/* ===== Sections ===== */
+section{padding:3rem 0}
+h2{font-size:clamp(2rem,4vw,2.8rem);margin-bottom:1.5rem}
+/* --- Profil : formations, certifications, compétences, outils, langues --- */
+.pblock{padding:3.2rem 0}
+.pblock+.pblock{border-top:1px solid var(--line)}
+.sec-head{margin-bottom:1.8rem}
+.sec-top{display:flex;align-items:center;gap:.8rem;margin-bottom:.7rem}
+.sec-num{font-size:.8rem;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+.sec-line{width:3.2rem;height:1px;background:var(--accent)}
+.sec-label{font-size:.76rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.sec-head h2{margin:0 0 .5rem}
+.sec-sub{margin:0;color:var(--muted);max-width:40rem}
+.pcards{display:grid;gap:1rem}
+.pcards.one{grid-template-columns:1fr}
+.pcards.two{grid-template-columns:repeat(2,1fr)}
+.pcards.four{grid-template-columns:repeat(auto-fit,minmax(14.5rem,1fr))}
+.pcard{position:relative;display:flex;flex-direction:column;gap:.45rem;padding:1.3rem;background:var(--surface);border:1px solid var(--line)}
+.pcard .ico{display:grid;place-items:center;width:2.5rem;height:2.5rem;margin-bottom:.4rem;border:1px solid var(--accent);background:var(--soft);color:var(--accent)}
+.pcard .ico svg{width:1.2rem;height:1.2rem;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.pcard .tr{position:absolute;top:1.2rem;right:1.3rem;font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.pcard h3{font-size:1.5rem}
+.pcard p{margin:0}
+.pcard .kind{color:var(--muted);font-size:.92rem}
+.pcard .desc{color:var(--muted)}
+.pcard .detail{font-size:.92rem;font-weight:600}
+.pcard hr{width:100%;margin:.6rem 0 .3rem;border:0;border-top:1px solid var(--line)}
+.meter{display:flex;gap:.3rem;margin-top:.5rem}
+.meter i{flex:1;height:.35rem;background:var(--line)}
+.meter i.on{background:var(--accent)}
+.pcontact{margin:1.5rem 0 0;color:var(--muted)}
+.pcards>.reveal:nth-child(2){transition-delay:.08s}
+.pcards>.reveal:nth-child(3){transition-delay:.16s}
+.pcards>.reveal:nth-child(4){transition-delay:.24s}
+.stats{display:grid;gap:1rem;grid-template-columns:repeat(3,1fr)}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:1rem;padding:1.4rem}
+.stat b{font:600 2.4rem/1 "Cormorant Garamond",Georgia,serif;color:var(--accent);display:block}
+.stat p{margin:.5rem 0 0;color:var(--muted);font-size:.95rem}
+
+/* ===== Projets ===== */
+.filters{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:1.2rem}
+.filters label{display:flex;flex-direction:column;gap:.25rem;font-size:.85rem;color:var(--muted)}
+.filters select,.filters input{font:inherit;padding:.6rem .8rem;border:1px solid var(--line);border-radius:.6rem;background:var(--surface);color:var(--ink);min-width:12rem}
+.count{color:var(--muted);margin-bottom:1rem}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:1rem;padding:1.4rem;display:flex;flex-direction:column;gap:.7rem}
+.card .kicker{font-size:.85rem;color:var(--accent);font-weight:600}
+.card h3{font-size:1.6rem}
+.card .doms{color:var(--muted);font-size:.9rem;margin:0}
+.card .sum{margin:0;color:var(--muted)}
+.card ul{margin:0;padding-left:1.1rem;color:var(--muted);font-size:.93rem}
+.card .btn{margin-top:auto;align-self:flex-start;padding:.55rem 1.1rem;font-size:.92rem}
+.empty{padding:2rem;border:1px dashed var(--line);border-radius:1rem;color:var(--muted);grid-column:1/-1}
+
+/* ===== Fiche détaillée ===== */
+dialog{max-width:42rem;width:calc(100% - 2rem);border:0;border-radius:1rem;padding:0;background:var(--surface);color:var(--ink)}
+dialog::backdrop{background:rgba(20,10,15,.55)}
+.dlg{padding:1.8rem;max-height:85vh;overflow:auto}
+.dlg h2{font-size:2.2rem;margin-bottom:.3rem}
+.dlg .meta{color:var(--accent);font-weight:600;margin:0 0 1rem}
+.dlg h3{font-size:1.25rem;margin:1.2rem 0 .3rem}
+.dlg p{margin:0;color:var(--muted)}
+.tw{overflow-x:auto;margin-top:.5rem}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid var(--line)}
+.close{float:right;background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:.4rem .9rem;cursor:pointer;font:inherit}
+
+/* ===== Contact & pied de page ===== */
+.contact{background:var(--accent);color:var(--accent-ink);border-radius:1.2rem;padding:2.5rem;text-align:center;margin:1rem 0 3rem}
+.contact h2{margin-bottom:.5rem}
+.contact .btn{background:var(--accent-ink);color:var(--accent);margin-top:1.2rem}
+footer{border-top:1px solid var(--line);padding:1.5rem 0;color:var(--muted);font-size:.9rem}
+
+/* ===== Apparition au défilement =====
+   La classe .js est ajoutée par theme-init.js : sans JavaScript,
+   tout le contenu reste visible. */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.is-visible{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none;transition:none}
+}
+
+/* ===== Mobile ===== */
+@media (max-width:760px){
+  .hero,.stats,.pcards.two{grid-template-columns:1fr}
+  nav{margin-left:0;order:3;width:100%}
+  nav a{margin:0 1rem 0 0}
+  .tools{margin-left:auto}
+}
